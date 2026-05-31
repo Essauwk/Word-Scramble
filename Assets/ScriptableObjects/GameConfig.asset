@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29e7a20e73ae8e2449d81d7ab1107c24, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  phase1WordCount: 5
+  phase1Duration: 10
+  phase1Message: 
+  phase2WordCount: 5
+  phase2Duration: 30
+  winMessage: "Amazing! You nailed it! \U0001F389"
+  loseMessage: So close! Try again!
+  transitionMessage: Get Ready for Round 2!
+  idleTimeout: 30
+  phase1AvailableWords: 8
+  phase2AvailableWords: 8

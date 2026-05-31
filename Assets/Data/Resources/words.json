@@ -1,0 +1,26 @@
+{
+  "phase1": {
+    "words": [
+      { "correct": "Creativity", "scrambled": "Retyavitic" },
+      { "correct": "Innovation", "scrambled": "Noitavonni" },
+      { "correct": "Knowledge",  "scrambled": "Wledgekon"  },
+      { "correct": "Challenge",  "scrambled": "Lengchale"  },
+      { "correct": "Discovery",  "scrambled": "Verysdico"  },
+      { "correct": "Adventure",  "scrambled": "Tureadven"  },
+      { "correct": "ESSA",  "scrambled": "SSAE"  },
+      { "correct": "Confident",  "scrambled": "Dentconfi"  }
+    ]
+  },
+  "phase2": {
+    "words": [
+      { "correct": "Ambition",   "scrambled": "Tionambi"   },
+      { "correct": "Persevere",  "scrambled": "Vereepser"  },
+      { "correct": "Teamwork",   "scrambled": "Workteam"   },
+      { "correct": "Celebrate",  "scrambled": "Bratecele"  },
+      { "correct": "Milestone",  "scrambled": "Stonelime"  },
+      { "correct": "Excellent",  "scrambled": "Lentexcel"  },
+      { "correct": "Gratitude",  "scrambled": "Tudegrati"  },
+      { "correct": "Inspiring",  "scrambled": "Ringinspi"  }
+    ]
+  }
+}
