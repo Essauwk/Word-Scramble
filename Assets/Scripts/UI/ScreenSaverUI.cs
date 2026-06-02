@@ -8,11 +8,9 @@ public class ScreenSaverUI : MonoBehaviour
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private RectTransform logoContainer;
     [SerializeField] private TMP_Text tapToStartText;
-    [SerializeField] private ScreenSaverManager manager;
     [SerializeField] private Button tapArea;
 
-    [Header("Animation")]
-    [SerializeField] private float fadeDuration = 0.5f;
+    [Header("Idle motion")]
     [SerializeField] private float floatAmplitude = 20f;
     [SerializeField] private float floatCycle = 2f;
     [SerializeField] private float pulseMin = 0.95f;
@@ -26,9 +24,6 @@ public class ScreenSaverUI : MonoBehaviour
     {
         if (canvasGroup == null) canvasGroup = GetComponent<CanvasGroup>();
         if (logoContainer != null) logoBasePos = logoContainer.anchoredPosition;
-
-        if (tapArea != null)
-            tapArea.onClick.AddListener(() => manager?.NotifyTapped());
     }
 
     public void Show(bool animate)
@@ -36,37 +31,20 @@ public class ScreenSaverUI : MonoBehaviour
         gameObject.SetActive(true);
         StopAnimations();
 
-        if (animate)
-            StartCoroutine(FadeTo(1f, fadeDuration, () => animRoutine = StartCoroutine(IdleAnimations())));
-        else if (canvasGroup != null)
+        if (canvasGroup != null)
             canvasGroup.alpha = 1f;
+
+        animRoutine = StartCoroutine(IdleAnimations());
     }
 
     public void Hide()
     {
         StopAnimations();
-        StartCoroutine(FadeTo(0f, fadeDuration, () => gameObject.SetActive(false)));
-    }
 
-    private IEnumerator FadeTo(float target, float duration, System.Action onComplete = null)
-    {
-        if (canvasGroup == null)
-        {
-            onComplete?.Invoke();
-            yield break;
-        }
+        if (canvasGroup != null)
+            canvasGroup.alpha = 0f;
 
-        float start = canvasGroup.alpha;
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            canvasGroup.alpha = Mathf.Lerp(start, target, elapsed / duration);
-            yield return null;
-        }
-
-        canvasGroup.alpha = target;
-        onComplete?.Invoke();
+        gameObject.SetActive(false);
     }
 
     private IEnumerator IdleAnimations()

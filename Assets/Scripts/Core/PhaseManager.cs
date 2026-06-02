@@ -60,7 +60,7 @@ public class PhaseManager : MonoBehaviour
         currentPhase = phase;
         wordIndex = 0;
         correctCount = 0;
-        isRunning = true;
+        isRunning = false;
         waitingForTransition = false;
 
         activeWords = phase == GamePhase.Phase1 ? wordManager.Phase1Round : wordManager.Phase2Round;
@@ -69,6 +69,14 @@ public class PhaseManager : MonoBehaviour
 
         OnPhaseStarted?.Invoke(currentPhase);
         ShowCurrentWord();
+        inputHandler?.BeginInputRound();
+        OnTimerUpdated?.Invoke(timeRemaining, PhaseDuration);
+    }
+
+    public void StartTimer()
+    {
+        if (isRunning) return;
+        isRunning = true;
         StartCoroutine(TimerRoutine());
     }
 
@@ -81,14 +89,15 @@ public class PhaseManager : MonoBehaviour
     {
         isRunning = false;
         StopAllCoroutines();
+        inputHandler?.EndInputRound();
     }
 
     private void ShowCurrentWord()
     {
         if (activeWords == null || activeWords.Count == 0) return;
         int clampedIndex = Mathf.Clamp(wordIndex, 0, activeWords.Count - 1);
-        OnWordChanged?.Invoke(activeWords[clampedIndex], clampedIndex + 1, activeWords.Count);
         inputHandler?.ClearInput();
+        OnWordChanged?.Invoke(activeWords[clampedIndex], clampedIndex + 1, activeWords.Count);
     }
 
     private void ValidateAnswer(string answer)
@@ -98,20 +107,34 @@ public class PhaseManager : MonoBehaviour
         WordEntry current = activeWords[Mathf.Clamp(wordIndex, 0, activeWords.Count - 1)];
         bool isCorrect = string.Equals(answer, current.correct, StringComparison.OrdinalIgnoreCase);
 
-        OnAnswerResult?.Invoke(isCorrect);
-
         if (!isCorrect)
         {
+            if (activeWords.Count == 1)
+            {
+                OnAnswerResult?.Invoke(false);
+                inputHandler?.ClearInput();
+                return;
+            }
+
             inputHandler?.ClearInput();
+            wordIndex++;
+            AdvancePastCurrentWord();
             return;
         }
 
+        OnAnswerResult?.Invoke(true);
         correctCount++;
         wordIndex++;
+        AdvancePastCurrentWord();
+    }
 
+    private void AdvancePastCurrentWord()
+    {
         if (wordIndex >= activeWords.Count)
         {
-            EndCurrentPhase(allWordsCompleted: true);
+            // Phase 1 and Phase 2: keep timer running until time is up.
+            inputHandler?.SetInteractable(false);
+            inputHandler?.EndInputRound();
             return;
         }
 
@@ -128,13 +151,14 @@ public class PhaseManager : MonoBehaviour
         }
 
         if (isRunning)
-            EndCurrentPhase(allWordsCompleted: false);
+            EndCurrentPhase(timerExpired: true);
     }
 
-    private void EndCurrentPhase(bool allWordsCompleted)
+    private void EndCurrentPhase(bool timerExpired)
     {
         isRunning = false;
         StopAllCoroutines();
+        inputHandler?.EndInputRound();
         OnPhaseEnded?.Invoke(currentPhase);
 
         if (currentPhase == GamePhase.Phase1)
@@ -143,7 +167,7 @@ public class PhaseManager : MonoBehaviour
             return;
         }
 
-        bool won = allWordsCompleted && correctCount >= activeWords.Count;
+        bool won = activeWords != null && activeWords.Count > 0 && correctCount >= activeWords.Count;
         OnGameFinished?.Invoke(won);
     }
 

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum GameState
 {
-    ScreenSaver,
+    StartPage,
     Game,
     Transition,
     Result
@@ -14,21 +14,19 @@ public class GameManager : MonoBehaviour
     [Header("Phase 1")]
     [Min(1)] [SerializeField] private int phase1WordCount = 5;
     [SerializeField] private float phase1Duration = 60f;
-    [TextArea] [SerializeField] private string phase1Message = "";
-    [SerializeField] private float phase1MessageDuration = 3f;
 
     [Header("Phase 2")]
     [Min(1)] [SerializeField] private int phase2WordCount = 5;
     [SerializeField] private float phase2Duration = 30f;
-    [TextArea] [SerializeField] private string winMessage = "Amazing! You nailed it!";
-    [TextArea] [SerializeField] private string loseMessage = "So close! Try again!";
+
+    [Header("End Game (after Round 2)")]
+    [Tooltip("How long ResultPanel stays visible before Display 2 burn + return to Start Page.")]
     [SerializeField] private float resultMessageDuration = 4f;
 
-    [Header("Transition")]
-    [TextArea] [SerializeField] private string transitionMessage = "Get Ready for Round 2!";
-    [SerializeField] private float transitionMessageDuration = 3f;
+    [Header("Start Page")]
+    [SerializeField] private float startPageIdleTimeout = 30f;
 
-    [Header("Screen Saver")]
+    [Header("In-Game Idle")]
     [SerializeField] private float idleTimeout = 30f;
 
     [Header("JSON Sync (Read Only)")]
@@ -39,6 +37,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PhaseManager phaseManager;
     [SerializeField] private ScreenSaverManager screenSaverManager;
     [SerializeField] private VideoManager videoManager;
+    [SerializeField] private AudioManager audioManager;
     [SerializeField] private GameUI gameUI;
     [SerializeField] private MessageUI messageUI;
 
@@ -46,17 +45,13 @@ public class GameManager : MonoBehaviour
     public int Phase2WordCount => phase2WordCount;
     public float Phase1Duration => phase1Duration;
     public float Phase2Duration => phase2Duration;
-    public string Phase1Message => phase1Message;
-    public string TransitionMessage => transitionMessage;
-    public string WinMessage => winMessage;
-    public string LoseMessage => loseMessage;
+    public float ResultMessageDuration => resultMessageDuration;
+    public float StartPageIdleTimeout => startPageIdleTimeout;
     public float IdleTimeout => idleTimeout;
-    public int Phase1AvailableWords => phase1AvailableWords;
-    public int Phase2AvailableWords => phase2AvailableWords;
 
-    private GameState currentState = GameState.ScreenSaver;
-    private bool gameStarted;
+    private GameState currentState = GameState.StartPage;
     private Coroutine messageSequenceRoutine;
+    private float inGameIdleTimer;
 
     public GameState CurrentState => currentState;
 
@@ -73,6 +68,9 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        if (audioManager == null)
+            audioManager = FindFirstObjectByType<AudioManager>(FindObjectsInactive.Include);
+
         if (phaseManager != null)
         {
             phaseManager.OnPhaseStarted += HandlePhaseStarted;
@@ -84,12 +82,22 @@ public class GameManager : MonoBehaviour
         }
 
         if (screenSaverManager != null)
-            screenSaverManager.OnDismissed += HandleScreenSaverDismissed;
+            screenSaverManager.OnGameStartRequested += HandleGameStartRequested;
     }
 
     private void Start()
     {
-        EnterScreenSaver();
+        EnterStartPage();
+    }
+
+    private void Update()
+    {
+        if (currentState == GameState.StartPage || currentState == GameState.Transition || currentState == GameState.Result)
+            return;
+
+        inGameIdleTimer += Time.deltaTime;
+        if (inGameIdleTimer >= idleTimeout)
+            EnterStartPage();
     }
 
     private void OnDestroy()
@@ -105,42 +113,48 @@ public class GameManager : MonoBehaviour
         }
 
         if (screenSaverManager != null)
-            screenSaverManager.OnDismissed -= HandleScreenSaverDismissed;
+            screenSaverManager.OnGameStartRequested -= HandleGameStartRequested;
     }
 
-    private void EnterScreenSaver()
+    private void EnterStartPage()
     {
         StopMessageSequence();
 
-        currentState = GameState.ScreenSaver;
-        gameStarted = false;
+        currentState = GameState.StartPage;
+        inGameIdleTimer = 0f;
         phaseManager?.StopPhase();
         videoManager?.StopVideos();
+        audioManager?.StopAll();
         gameUI?.SetVisible(false);
         messageUI?.HideAll();
-        screenSaverManager?.ShowScreenSaver();
+        screenSaverManager?.ShowStartPage();
     }
 
-    private void HandleScreenSaverDismissed()
+    private void HandleGameStartRequested()
     {
-        if (gameStarted) return;
-        gameStarted = true;
-        screenSaverManager?.HideScreenSaver();
-        videoManager?.PlayVideos();
-        StartGame();
-    }
+        if (currentState != GameState.StartPage) return;
 
-    private void StartGame()
-    {
         currentState = GameState.Game;
-        gameUI?.SetVisible(true);
+        inGameIdleTimer = 0f;
+        videoManager?.PlayPhase1Videos();
+        audioManager?.PlayPhase1();
         messageUI?.HideAll();
+        gameUI?.EnsureGamePanelVisible();
         phaseManager?.StartGame();
+        gameUI?.ShowWithEnterTransition(() =>
+        {
+            phaseManager?.StartTimer();
+        });
     }
 
     private void HandlePhaseStarted(GamePhase phase)
     {
+        ResetInGameIdle();
+        gameUI?.SetInteractable(true);
         gameUI?.ShowPhase(phase);
+
+        if (phase == GamePhase.Phase1)
+            videoManager?.PreparePhase2InBackground();
     }
 
     private void HandlePhaseEnded(GamePhase phase)
@@ -148,74 +162,76 @@ public class GameManager : MonoBehaviour
         if (phase != GamePhase.Phase1) return;
 
         currentState = GameState.Transition;
-        gameUI?.PlayPhaseExitAnimation();
-        messageSequenceRoutine = StartCoroutine(RunPhaseTransitionMessages());
+        gameUI?.EnsureGamePanelVisible();
+        gameUI?.SetInteractable(false);
+
+        gameUI?.PlayPhaseExitAnimation(() =>
+        {
+            messageUI?.ShowMessageWithButton(OnPhase1ContinuePressed);
+        });
     }
 
-    private IEnumerator RunPhaseTransitionMessages()
+    private void OnPhase1ContinuePressed()
     {
-        if (!string.IsNullOrWhiteSpace(phase1Message))
+        gameUI?.PlayPhase2EnterAnimation(() =>
         {
-            bool done = false;
-            messageUI.ShowTimedMessage(phase1Message, phase1MessageDuration, () => done = true);
-            yield return new WaitUntil(() => done);
-        }
-
-        if (!string.IsNullOrWhiteSpace(transitionMessage))
-        {
-            bool done = false;
-            messageUI.ShowTimedMessage(transitionMessage, transitionMessageDuration, () => done = true);
-            yield return new WaitUntil(() => done);
-        }
-
-        ProceedToPhase2();
-        messageSequenceRoutine = null;
+            ProceedToPhase2();
+            videoManager?.TransitionToPhase2(null);
+        });
     }
 
     private void ProceedToPhase2()
     {
         currentState = GameState.Game;
-        messageUI?.HideAll();
+        gameUI?.EnsureGamePanelVisible();
+        gameUI?.SetInteractable(true);
         phaseManager?.ResumeAfterTransition();
         phaseManager?.ContinueToPhase2();
+        phaseManager?.StartTimer();
+        audioManager?.PlayPhase2();
     }
 
     private void HandleGameFinished(bool won)
     {
-        messageSequenceRoutine = StartCoroutine(RunResultMessage(won));
+        messageSequenceRoutine = StartCoroutine(RunEndGameSequence(won));
     }
 
-    private IEnumerator RunResultMessage(bool won)
+    private IEnumerator RunEndGameSequence(bool won)
     {
         currentState = GameState.Result;
+        gameUI?.EnsureGamePanelVisible();
         gameUI?.SetInteractable(false);
-        screenSaverManager?.ResetIdleTimer();
+        ResetInGameIdle();
 
-        string message = won ? winMessage : loseMessage;
-        bool done = false;
-        messageUI.ShowTimedResult(message, won, resultMessageDuration, () => done = true);
-        yield return new WaitUntil(() => done);
+        bool phaseExitDone = false;
+        gameUI?.PlayPhaseExitAnimation(() => phaseExitDone = true);
+        yield return new WaitUntil(() => phaseExitDone);
 
-        RestartGame();
-        messageSequenceRoutine = null;
-    }
+        bool resultDone = false;
+        messageUI?.ShowTimedResult(won, resultMessageDuration, () => resultDone = true);
+        yield return new WaitUntil(() => resultDone);
 
-    private void RestartGame()
-    {
         messageUI?.HideAll();
-        gameUI?.SetInteractable(true);
-        gameUI?.ResetUI();
-        screenSaverManager?.ResetIdleTimer();
-        StartGame();
+        gameUI?.SetVisible(false);
+
+        bool display2Done = false;
+        videoManager?.TransitionToStartPage(() => display2Done = true);
+        if (videoManager != null)
+            yield return new WaitUntil(() => display2Done);
+
+        EnterStartPage();
+        messageSequenceRoutine = null;
     }
 
     private void HandleWordChanged(WordEntry word, int index, int total)
     {
+        ResetInGameIdle();
         gameUI?.ShowWord(word, index, total);
     }
 
     private void HandleAnswerResult(bool isCorrect)
     {
+        ResetInGameIdle();
         gameUI?.ShowAnswerFeedback(isCorrect);
     }
 
@@ -226,8 +242,13 @@ public class GameManager : MonoBehaviour
 
     public void OnIdleTimeout()
     {
-        if (currentState == GameState.ScreenSaver) return;
-        EnterScreenSaver();
+        EnterStartPage();
+    }
+
+    private void ResetInGameIdle()
+    {
+        inGameIdleTimer = 0f;
+        screenSaverManager?.ResetIdleTimer();
     }
 
     private void StopMessageSequence()

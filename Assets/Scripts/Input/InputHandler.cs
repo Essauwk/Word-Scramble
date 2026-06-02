@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,16 +13,22 @@ public class InputHandler : MonoBehaviour
 
     public event Action<string> OnSubmitAttempt;
 
+    private bool keepKeyboardOpenForRound;
+    private Coroutine ensureKeyboardRoutine;
+
     private void Awake()
     {
         if (inputField != null)
         {
-            inputField.onSelect.AddListener(_ => OpenKeyboard());
+            inputField.onSelect.AddListener(_ => OnInputSelected());
             inputField.onSubmit.AddListener(HandleSubmit);
         }
 
         if (keyboardDoneButton != null)
+        {
+            UIAnim.EnsureButtonFeedback(keyboardDoneButton);
             keyboardDoneButton.onClick.AddListener(SubmitCurrent);
+        }
     }
 
     public void BindInputField(TMP_InputField field)
@@ -29,9 +36,46 @@ public class InputHandler : MonoBehaviour
         inputField = field;
         if (inputField != null)
         {
-            inputField.onSelect.AddListener(_ => OpenKeyboard());
+            inputField.onSelect.AddListener(_ => OnInputSelected());
             inputField.onSubmit.AddListener(HandleSubmit);
         }
+    }
+
+    public void BeginInputRound()
+    {
+        keepKeyboardOpenForRound = true;
+        OpenKeyboard();
+
+        if (ensureKeyboardRoutine != null)
+            StopCoroutine(ensureKeyboardRoutine);
+        ensureKeyboardRoutine = StartCoroutine(EnsureKeyboardAfterLayout());
+    }
+
+    private IEnumerator EnsureKeyboardAfterLayout()
+    {
+        yield return null;
+        if (keepKeyboardOpenForRound)
+            OpenKeyboard();
+
+        yield return null;
+        if (keepKeyboardOpenForRound)
+            OpenKeyboard();
+
+        ensureKeyboardRoutine = null;
+    }
+
+    public void EndInputRound()
+    {
+        keepKeyboardOpenForRound = false;
+        HideKeyboard();
+    }
+
+    private void OnInputSelected()
+    {
+        if (keepKeyboardOpenForRound && keyboard != null && keyboard.IsVisible)
+            return;
+
+        OpenKeyboard();
     }
 
     public void OpenKeyboard()
@@ -45,7 +89,11 @@ public class InputHandler : MonoBehaviour
     {
         if (inputField == null) return;
         inputField.text = string.Empty;
-        inputField.ActivateInputField();
+
+        if (keepKeyboardOpenForRound)
+            inputField.MoveTextEnd(false);
+        else
+            inputField.ActivateInputField();
     }
 
     public string CurrentText => inputField != null ? inputField.text.Trim() : string.Empty;

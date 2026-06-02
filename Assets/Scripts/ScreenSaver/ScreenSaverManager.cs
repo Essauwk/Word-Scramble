@@ -1,62 +1,98 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 public class ScreenSaverManager : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
-    [SerializeField] private ScreenSaverUI[] screenSaverPanels;
+    [SerializeField] private StartPageUI startPage;
+    [SerializeField] private ScreenSaverUI display2ScreenSaver;
+    [SerializeField] private VideoManager videoManager;
 
-    public event Action OnDismissed;
+    public event Action OnGameStartRequested;
 
-    private float idleTimer;
-    private bool isVisible = true;
-    private bool awaitingDismiss;
+    private float startPageIdleTimer;
+    private bool onStartPage;
+    private bool display2SaverActive;
+    private bool startTransitionRunning;
 
     private void Update()
     {
-        if (isVisible || !awaitingDismiss) return;
+        if (!onStartPage || startTransitionRunning) return;
 
-        idleTimer += Time.deltaTime;
-        if (gameManager != null && idleTimer >= gameManager.IdleTimeout)
-            gameManager?.OnIdleTimeout();
+        startPageIdleTimer += Time.deltaTime;
+        if (gameManager != null && startPageIdleTimer >= gameManager.StartPageIdleTimeout)
+            ShowDisplay2ScreenSaver();
     }
 
-    public void ShowScreenSaver()
+    public void ShowStartPage()
     {
-        isVisible = true;
-        awaitingDismiss = false;
-        idleTimer = 0f;
+        onStartPage = true;
+        startTransitionRunning = false;
+        display2SaverActive = false;
+        startPageIdleTimer = 0f;
 
-        if (screenSaverPanels == null) return;
-        foreach (ScreenSaverUI panel in screenSaverPanels)
-        {
-            if (panel != null) panel.Show(true);
-        }
+        startPage?.Show(true);
+        videoManager?.ShowDisplay2ScreenSaver(true);
+        display2ScreenSaver?.Show(true);
     }
 
-    public void HideScreenSaver()
+    public void HideStartPage()
     {
-        if (!isVisible) return;
-        isVisible = false;
-        awaitingDismiss = true;
-        idleTimer = 0f;
+        onStartPage = false;
+        startTransitionRunning = false;
+        startPage?.Hide();
+    }
 
-        if (screenSaverPanels == null) return;
-        foreach (ScreenSaverUI panel in screenSaverPanels)
+    public void ShowDisplay2ScreenSaver()
+    {
+        if (display2SaverActive) return;
+        display2SaverActive = true;
+        videoManager?.ShowDisplay2ScreenSaver(true);
+        display2ScreenSaver?.Show(true);
+    }
+
+    public void HideDisplay2ScreenSaver()
+    {
+        display2SaverActive = false;
+        display2ScreenSaver?.Hide();
+    }
+
+    public void ResetStartPageIdleTimer()
+    {
+        startPageIdleTimer = 0f;
+        if (display2SaverActive && onStartPage)
         {
-            if (panel != null) panel.Hide();
+            display2SaverActive = false;
+            display2ScreenSaver?.Hide();
         }
     }
 
     public void ResetIdleTimer()
     {
-        idleTimer = 0f;
+        ResetStartPageIdleTimer();
     }
 
-    public void NotifyTapped()
+    public void NotifyStartPressed()
     {
-        if (!isVisible) return;
-        OnDismissed?.Invoke();
+        if (!onStartPage || startTransitionRunning) return;
+
+        startTransitionRunning = true;
+        onStartPage = false;
+        HideDisplay2ScreenSaver();
+
+        // Open game under start page immediately — avoids black frame
+        OnGameStartRequested?.Invoke();
+
+        if (startPage != null)
+        {
+            startPage.PlayExitTransition(() =>
+            {
+                startTransitionRunning = false;
+                startPage.Hide();
+            });
+            return;
+        }
+
+        startTransitionRunning = false;
     }
 }

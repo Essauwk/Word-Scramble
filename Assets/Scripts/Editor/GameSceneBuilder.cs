@@ -35,7 +35,7 @@ public static class GameSceneBuilder
 
         var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 
-        var ss1 = BuildScreenSaverPanel(canvas1.transform, "ScreenSaverPanel", true);
+        var ss1 = BuildStartPagePanel(canvas1.transform, "StartPagePanel");
         var gamePanel = BuildGamePanel(canvas1.transform, out var gameUI, out var messageUI, out var wordInput, out var keyboardDone);
         var ss2 = BuildScreenSaverPanel(canvas2.transform, "ScreenSaverPanel2", false);
 
@@ -111,6 +111,40 @@ public static class GameSceneBuilder
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
         scaler.matchWidthOrHeight = 0.5f;
         return canvas;
+    }
+
+    private static StartPageUI BuildStartPagePanel(Transform parent, string name)
+    {
+        var panel = CreateUIObject(name, parent);
+        Stretch(panel);
+        var group = panel.AddComponent<CanvasGroup>();
+        var bg = CreateImage("Background", panel.transform, new Color(0.05f, 0.07f, 0.15f));
+        Stretch(bg);
+
+        var logoContainer = CreateUIObject("LogoContainer", panel.transform);
+        SetAnchors(logoContainer, 0.3f, 0.35f, 0.7f, 0.75f, 400, 200);
+        var logoGo = CreateUIObject("LogoImage", logoContainer.transform);
+        var rawLogo = logoGo.AddComponent<RawImage>();
+        rawLogo.color = Color.white;
+        Stretch(logoGo);
+
+        var startBtnGo = CreateUIObject("StartButton", panel.transform);
+        SetAnchors(startBtnGo, 0.4f, 0.15f, 0.6f, 0.25f);
+        var btnImg = startBtnGo.AddComponent<Image>();
+        btnImg.color = new Color(0.2f, 0.6f, 1f);
+        var startBtn = startBtnGo.AddComponent<Button>();
+        startBtn.targetGraphic = btnImg;
+        var btnText = CreateTMP("Text", startBtnGo.transform, "START", 36);
+        Stretch(btnText.gameObject);
+        btnText.alignment = TextAlignmentOptions.Center;
+
+        var ui = panel.AddComponent<StartPageUI>();
+        var so = new SerializedObject(ui);
+        so.FindProperty("legacyPanelGroup").objectReferenceValue = group;
+        so.FindProperty("logoImage").objectReferenceValue = rawLogo;
+        so.FindProperty("startButton").objectReferenceValue = startBtn;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return ui;
     }
 
     private static ScreenSaverUI BuildScreenSaverPanel(Transform parent, string name, bool showTap)
@@ -264,17 +298,14 @@ public static class GameSceneBuilder
         Stretch(panel);
         panel.AddComponent<CanvasGroup>();
 
-        var dim = CreateImage("DimOverlay", panel.transform, new Color(0, 0, 0, 0.6f));
-        Stretch(dim);
-
         var cardGo = CreateUIObject(name == "MessagePanel" ? "MessageCard" : "ResultCard", panel.transform);
-        SetAnchors(cardGo, 0.25f, 0.3f, 0.75f, 0.7f);
+        Stretch(cardGo);
         card = cardGo.GetComponent<RectTransform>();
-        CreateImage("CardBG", cardGo.transform, new Color(0.2f, 0.24f, 0.34f));
+        CreateImage("CardBG", cardGo.transform, new Color(0.18f, 0.22f, 0.32f));
         Stretch(cardGo.transform.GetChild(0).gameObject);
 
-        text = CreateTMP(name == "MessagePanel" ? "MessageText" : "ResultText", cardGo.transform, message, 36);
-        SetAnchors(text.gameObject, 0.08f, includeButton ? 0.35f : 0.2f, 0.92f, includeButton ? 0.85f : 0.8f);
+        text = CreateTMP(name == "MessagePanel" ? "MessageText" : "ResultText", cardGo.transform, message, 54);
+        SetAnchors(text.gameObject, 0.1f, 0.3f, 0.9f, 0.7f);
         text.alignment = TextAlignmentOptions.Center;
 
         return panel;
@@ -322,7 +353,7 @@ public static class GameSceneBuilder
         GameManager gameManager, WordManager wordManager, PhaseManager phaseManager,
         ScreenSaverManager screenSaverManager, InputHandler inputHandler,
         GameUI gameUI, MessageUI messageUI, VideoManager videoManager,
-        ScreenSaverUI ss1, ScreenSaverUI ss2,
+        StartPageUI ss1, ScreenSaverUI ss2,
         TMP_InputField wordInput, OnScreenKeyboard keyboard, Button keyboardDone,
         GameObject videoPanel, VideoPlayer[] players)
     {
@@ -336,7 +367,9 @@ public static class GameSceneBuilder
         SetField(gameManager, "messageUI", messageUI);
         SetField(wordManager, "gameManager", gameManager);
         SetField(screenSaverManager, "gameManager", gameManager);
-        SetField(screenSaverManager, "screenSaverPanels", new[] { ss1, ss2 });
+        SetField(screenSaverManager, "startPage", ss1);
+        SetField(screenSaverManager, "display2ScreenSaver", ss2);
+        SetField(screenSaverManager, "videoManager", videoManager);
         SetField(inputHandler, "inputField", wordInput);
         SetField(inputHandler, "keyboard", keyboard);
         SetField(inputHandler, "keyboardDoneButton", keyboardDone);
@@ -346,9 +379,6 @@ public static class GameSceneBuilder
         var ss1So = new SerializedObject(ss1);
         ss1So.FindProperty("manager").objectReferenceValue = screenSaverManager;
         ss1So.ApplyModifiedPropertiesWithoutUndo();
-        var ss2So = new SerializedObject(ss2);
-        ss2So.FindProperty("manager").objectReferenceValue = screenSaverManager;
-        ss2So.ApplyModifiedPropertiesWithoutUndo();
 
         SetField(videoManager, "videoPlayers", players);
         SetField(videoManager, "videoPanel", videoPanel);

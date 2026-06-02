@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: d7955841abf27644ba478f43ccf81d6c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8107746410273419008
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_0"
+  - first:
+      213: -4218300803746741107
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_1"
+  - first:
+      213: -4520476269547764530
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_2"
+  - first:
+      213: -8776451407167405079
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_3"
+  - first:
+      213: -6919986387742842520
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_4"
+  - first:
+      213: 2043685459771930357
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_5"
+  - first:
+      213: 3862322592886273515
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_6"
+  - first:
+      213: -819386196052327210
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_7"
+  - first:
+      213: -6628720141567670395
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_8"
+  - first:
+      213: 642850605513926061
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_9"
+  - first:
+      213: -8749755918059528798
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_10"
+  - first:
+      213: 1306992612746602138
+    second: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_11"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3992
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00154b6b89f7b7f80800000000000000
+      internalID: -8107746410273419008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_1"
+      rect:
+        serializedVersion: 2
+        x: 3983
+        y: 3995
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d844eecb4c59575c0800000000000000
+      internalID: -4218300803746741107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_2"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3979
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4c50a88ca0441c0800000000000000
+      internalID: -4520476269547764530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_3"
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 3983
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e34f4fd1f7c33680800000000000000
+      internalID: -8776451407167405079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_4"
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 461
+        width: 2983
+        height: 3215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861ac044b0547ff90800000000000000
+      internalID: -6919986387742842520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_5"
+      rect:
+        serializedVersion: 2
+        x: 2421
+        y: 3675
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f636560911ac5c10800000000000000
+      internalID: 2043685459771930357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_6"
+      rect:
+        serializedVersion: 2
+        x: 2452
+        y: 3675
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5b3fc4fe9b99530800000000000000
+      internalID: 3862322592886273515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_7"
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 3159
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d441729894f0a4f0800000000000000
+      internalID: -819386196052327210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_8"
+      rect:
+        serializedVersion: 2
+        x: 3452
+        y: 1792
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587c166d62e0204a0800000000000000
+      internalID: -6628720141567670395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_9"
+      rect:
+        serializedVersion: 2
+        x: 3452
+        y: 1659
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da56d41483ddbe800800000000000000
+      internalID: 642850605513926061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_10"
+      rect:
+        serializedVersion: 2
+        x: 3979
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad90b8c95f929680800000000000000
+      internalID: -8749755918059528798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014white ripped paper torn edges_16423428_11"
+      rect:
+        serializedVersion: 2
+        x: 3991
+        y: 0
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9622d64bde532210800000000000000
+      internalID: 1306992612746602138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_0": -8107746410273419008
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_1": -4218300803746741107
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_10": -8749755918059528798
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_11": 1306992612746602138
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_2": -4520476269547764530
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_3": -8776451407167405079
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_4": -6919986387742842520
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_5": 2043685459771930357
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_6": 3862322592886273515
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_7": -819386196052327210
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_8": -6628720141567670395
+      "\u2014Pngtree\u2014white ripped paper torn edges_16423428_9": 642850605513926061
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
